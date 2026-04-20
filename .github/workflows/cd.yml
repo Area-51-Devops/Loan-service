@@ -13,13 +13,15 @@ on:
 jobs:
   deploy:
     # Guard here — workflow_run context is NOT available inside a called reusable workflow.
-    # The called common-cd.yml cannot check this itself, so the caller must gate it.
+    # The called manual-cd.yml cannot check this itself, so the caller must gate it.
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    uses: Area-51-Devops/ci-templates/.github/workflows/common-cd.yml@main
+    uses: Area-51-Devops/ci-templates/.github/workflows/manual-cd.yml@main
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
       MANIFEST_REPO: ${{ secrets.MANIFEST_REPO }}
+      CLUSTER_URL: ${{ secrets.CLUSTER_URL }}
+      K8S_CA_CERT: ${{ secrets.K8S_CA_CERT }}
     with:
       service-name: "loan-service"
       ci-workflow-name: "Loan Service CI"
