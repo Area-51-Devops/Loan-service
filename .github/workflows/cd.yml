@@ -15,6 +15,9 @@ jobs:
     # Guard here — workflow_run context is NOT available inside a called reusable workflow.
     # The called manual-cd.yml cannot check this itself, so the caller must gate it.
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    permissions: 
+      id-token: write 
+      contents: read
     uses: Area-51-Devops/ci-templates/.github/workflows/manual-cd.yml@main
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
